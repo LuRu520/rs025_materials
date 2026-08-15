@@ -1,0 +1,2 @@
+# The reference evaluator and task builder use only the Python standard library.
+# Python >= 3.10

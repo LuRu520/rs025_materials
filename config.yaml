@@ -1,0 +1,41 @@
+paper: rs025
+release: supplementary_archive_v1
+seed: 2025
+dataset:
+  total_tasks: 221
+  total_domains: 5
+  domains: [shopping, video, social, news, navigation]
+  split_policy: application_level_hash_split
+  screenshots: excluded_from_archive
+model:
+  base_executor: UI-TARS
+  base_executor_variant: official-7B
+  world_model_type: parameterized_gui_semantic_dynamics_model
+  latent_dim: 768
+  frozen_components: [vlm_visual_encoder, llm_backbone]
+  trainable_components: [state_transition_head, lora_adapter, attention_mask_mapping, causal_alignment_projection]
+training:
+  learning_rate: 2.0e-5
+  causal_alignment_weight: 0.5
+  episodes: 1000
+  memory_capacity: 10000
+  replay: priority_by_attribution_determinacy
+  asynchronous_memory_update: true
+consistency_check:
+  threshold_schedule: 0.45_to_0.15_dynamic_decay
+  fixed_threshold_ablation: 0.30
+  spatial_attention_mask: cross_attention_task_conditioned
+planning:
+  rollback_steps: [1, 3]
+  require_task_anchor: true
+  prune_forbidden_actions: true
+  require_recommended_constraint: true
+reference_environment:
+  device: Android emulator
+  processor: AMD EPYC 7543 reference host
+  memory: 512GB reference host memory
+  operating_system: Ubuntu 22.04.3 LTS
+  python: 3.10.14
+  deep_learning_framework: PyTorch 2.3.1
+  cuda: 12.1
+driver: 535-series-or-compatible

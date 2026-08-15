@@ -1,0 +1,6 @@
+domain,task_chain,typical_perturbations,split_basis
+shopping,"search; add to cart; pre-order confirmation","promotion popup; verification code; price-page jump","long transaction chain and frequent blockage"
+video,"search and play; switch; favorite","ad overlay; loading delay; false playback","time-dependent state changes"
+social,"browse; comment; post or answer","feed shift; text-anchor misclick","dense controls and nearby semantic anchors"
+news,"topic search; read; favorite","recommendation interference; infinite loading","content-center drift"
+navigation,"route planning; place search","permission popup; cross-application jump","permission and global state dependence"

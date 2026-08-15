@@ -1,0 +1,2 @@
+Submit this directory as the supplementary archive rs025_reproducibility_materials_round2.zip.
+The archive contains a complete anonymized task configuration, reference evaluator, task builder, prompt schema, replanning implementation, example run, documentation, and checksums.

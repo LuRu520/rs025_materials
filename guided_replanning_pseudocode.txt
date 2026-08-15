@@ -1,0 +1,16 @@
+Algorithm: Guided constrained replanning
+
+Input: current observation s_t; action a_t; predicted state s_hat_(t+1); observed state s_(t+1); residual L_res; threshold tau; planning tree T; task anchor G; C_t; I_new.
+
+1. Compute the task-conditioned residual L_res(s_hat_(t+1), s_(t+1)).
+2. If L_res <= tau, append the transition to the online trace and continue System-1 execution.
+3. Otherwise suspend the current execution stream.
+4. Locate the last safe node s_safe in T. Prefer the parent of a directly triggering action; otherwise choose the latest node with residual <= tau and a valid task anchor.
+5. Convert C_t into I_new: action constraints are forbidden/recommended actions; state constraints are the required semantic anchor and transition condition.
+6. Prune branches in T that violate either constraint.
+7. Roll back to s_safe and expand a local decision tree only in the constrained action space.
+8. Select the sequence with maximum constrained expected reward; execute its first action.
+9. Write (s_t, a_t, s_(t+1), C_t, A_corr) to episodic causal memory.
+10. Asynchronously sample high-value memories and update only configured trainable components of W_theta.
+
+The GUI driver, world-model rollout, and System-2 inference endpoint are environment-specific interfaces supplied by the execution platform.

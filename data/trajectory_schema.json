@@ -1,0 +1,22 @@
+{
+  "required": [
+    "task_id",
+    "success",
+    "expert_steps",
+    "actual_steps",
+    "intervention_count",
+    "residual_mean"
+  ],
+  "optional": [
+    "error_type",
+    "predicted_error_type",
+    "attribution_confidence",
+    "recovered_after_intervention"
+  ],
+  "metric_notes": {
+    "SR": "mean(success)",
+    "SE": "mean(expert_steps / actual_steps)",
+    "IR": "mean(intervention_count / actual_steps)",
+    "ERR": "mean(recovered_after_intervention over intervened records)"
+  }
+}

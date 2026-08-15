@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "role": "GUI agent cognitive supervisor",
+  "purpose": "Compare predicted and observed GUI state transitions, attribute the residual, and produce constrained intervention instructions.",
+  "input_fields": {
+    "G": "task goal and completion criteria",
+    "s_t": "current GUI observation from screenshot, OCR, and control tree",
+    "a_t": "executed action: type, coordinate/control anchor, target semantics",
+    "predicted_next_state": "world-model predicted latent next state",
+    "observed_next_state": "actual GUI feedback in the same state space",
+    "L_res": "task-conditioned semantic dynamics residual",
+    "A_cf": "counterfactual candidate actions from local action neighborhood, control hierarchy, clickable regions, and task semantics",
+    "S_cf": "candidate next states rolled out for A_cf"
+  },
+  "error_types": [
+    "environment_blockage",
+    "visual_grounding_offset",
+    "asynchronous_loading_or_false_jump",
+    "semantic_target_misselection",
+    "content_flow_shift"
+  ],
+  "C_t_schema": {
+    "error_type": "one label from error_types",
+    "evidence_region": "region or key control supporting the attribution",
+    "confidence": "number in [0, 1]",
+    "affected_state_factors": "list of affected state factors",
+    "corrective_action_constraint": "constraint for the next action"
+  },
+  "I_new_schema": {
+    "safe_node": "last valid planning-tree node",
+    "forbidden_actions": "actions or branches to prune",
+    "recommended_actions": "preferred actions",
+    "attention_anchor": "task-relevant visual or semantic anchor",
+    "replanning_constraint": "state/action condition for constrained search"
+  },
+  "prompt_template": "Given G={{G}}, s_t={{s_t}}, a_t={{a_t}}, predicted_next_state={{predicted_next_state}}, observed_next_state={{observed_next_state}}, and L_res={{L_res}}, decide whether the residual indicates a state-transition inconsistency. If it does, compare observed_next_state with S_cf generated from A_cf. Return only JSON conforming to C_t_schema and I_new_schema. Do not invent a safe node that is not present in the trajectory.",
+  "scenario_example": {
+    "error_type": "visual_grounding_offset",
+    "evidence_region": "recommendation and invitation tabs",
+    "confidence": 0.87,
+    "safe_node": "s_t_minus_1",
+    "forbidden_actions": [
+      "click_invitation_tab"
+    ],
+    "recommended_actions": [
+      "click_recommendation_tab_center"
+    ],
+    "attention_anchor": "recommendation tab center",
+    "replanning_constraint": "next state must contain recommendation-feed anchor"
+  }
+}

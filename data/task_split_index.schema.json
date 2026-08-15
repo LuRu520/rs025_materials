@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rs025 anonymized task split index",
+  "type": "object",
+  "required": [
+    "task_id",
+    "domain",
+    "app_name",
+    "app_id_hash",
+    "template_id",
+    "split",
+    "trajectory_id",
+    "random_seed"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "domain": {
+      "enum": [
+        "shopping",
+        "video",
+        "social",
+        "news",
+        "navigation"
+      ]
+    },
+    "app_name": {
+      "type": "string"
+    },
+    "app_id_hash": {
+      "type": "string"
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "trajectory_id": {
+      "type": "string"
+    },
+    "random_seed": {
+      "type": "integer"
+    },
+    "perturbation_type": {
+      "type": "string"
+    }
+  }
+}
